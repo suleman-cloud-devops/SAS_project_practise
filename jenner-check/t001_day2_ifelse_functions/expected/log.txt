@@ -1,0 +1,146 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /*If-else Conditional Statements*/
+5          data class;
+6          	set sashelp.class;
+7
+8          weightkg=weight*0.454;
+9
+10         heightm=(height*2.54)/100;
+11
+12         BMI=weightkg/(heightm*heightm);
+13
+14         if BMI<=18 then Status="Healthy weight";
+15         else if BMI>18 and BMI<=21 then Status="overweight";
+16         else if BMI>21 then Status="Obese";
+17
+18         run;
+NOTE: DATA WORK.CLASS
+
+
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.CLASS has 19 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19         /*
+20         >= represent as ge
+21         <= represent as le
+22         > represent as gt
+23         < represent as lt
+24         <> represent as ne
+25         */
+26         /*Filtering Data*/
+27         data class;
+28         	set sashelp.class;  /*Data step where condition*/
+29         where sex='F' and age>12;
+30         run;
+NOTE: DATA WORK.CLASS
+
+
+NOTE: There were 5 observations read from the data set SASHELP.CLASS.
+      WHERE (sex='F') and (age>12);
+NOTE: The data set WORK.CLASS has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+31
+32         /*SAS Dates
+33         All sas dates begin on 01-Jan-1960
+34         31-Dec-2018 represent as 21549 which can be further represented as 31-Dec-18 or 12/31/2018
+35         or 2018-12-31
+36         d-should be kept after date input to convert it to numeric for Dates
+37         */
+38
+39         /*SAS functions
+40         There are 2 types of functions
+41         1. Character function
+42         	a.Upcase
+43         	b.Lowcase
+44         	c.Propcase
+45         	d.Length
+46         	e.CAT
+47         2. Numberic Function
+48         */
+49
+50         data class1;
+51         input fname :$7. lname :$10. gender $ class $;
+52         cards;
+56         ;
+57
+58         run;
+NOTE: DATA WORK.CLASS1
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.CLASS1 has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+59
+60         data class2;
+61         	set class1;
+62
+63         uname=upcase(fname);
+64         lfname=lowcase(fname);
+65         pfname=propcase(fname);
+66         lenfname=length(fname);
+67         fullname=cat(fname,lname);
+68         run;
+NOTE: DATA WORK.CLASS2
+
+
+NOTE: There were 3 observations read from the data set WORK.CLASS1.
+NOTE: The data set WORK.CLASS2 has 3 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+69
+70         /*SAS Functions continued -
+71
+72         Substr
+73         Trim
+74         Left
+75         Strip
+76         compress
+77
+78         */
+79
+80         data class3;
+81         	set class1;
+82
+83         course=substr(class,1,4);
+84         fullname2=cat(trim(fname),lname); /*Trailing spaces will be removed*/
+85         fullname3=cat(trim(left(fname)),lname);/*Leading spaces will be removed*/
+86         fullname4=cat(strip(fname),lname);/*remove both leading and trailing spaces*/
+87
+88         run;
+NOTE: DATA WORK.CLASS3
+
+
+NOTE: There were 3 observations read from the data set WORK.CLASS1.
+NOTE: The data set WORK.CLASS3 has 3 observations and 8 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+89
+90         data test;
+91         a="  United   States of America  ";
+92         b=compress(a);/*remove all space in-between as well*/
+93         c=strip(a);
+94         d=compbl(a);/*remove morethan one space between words but kept only single space*/
+95
+96         run;
+NOTE: DATA WORK.TEST
+
+
+NOTE: The data set WORK.TEST has 1 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+97
+98         /*SAS Formats - Introduction
+99         formatting: formatting is making a numeric value more meaningfull
+100        */

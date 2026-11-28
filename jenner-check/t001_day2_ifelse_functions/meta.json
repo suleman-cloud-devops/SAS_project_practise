@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_day2_ifelse_functions",
+  "source_file": "SAScode/Day2.sas",
+  "source_blob_sha": "6f7035c55cf1b87554e0685e2dc67a05ff3d4e44",
+  "source_commit": "484819cbacbd4324cd9669af5d60291365c47999",
+  "notes": "Day2.sas without the date-constant DATA step: IF/ELSE BMI status, WHERE filter, character functions"
+}
