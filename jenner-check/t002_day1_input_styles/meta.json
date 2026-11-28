@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_day1_input_styles",
+  "source_file": "SAScode/Day1.sas",
+  "source_blob_sha": "4d6a0b826af590e4c5055d909688603e5f0e0fcf",
+  "source_commit": "484819cbacbd4324cd9669af5d60291365c47999",
+  "notes": "Day1.sas without the three PROC IMPORT steps (they read files not in the repo): INPUT styles and a SASHELP.CLASS derivation"
+}

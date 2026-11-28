@@ -1,0 +1,166 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data patients;
+5          input name $ gender $ age weight;
+6          cards;
+11         ;
+12         run;
+NOTE: DATA WORK.PATIENTS
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.PATIENTS has 4 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13
+14
+15         data class;
+16         infile cards delimiter=',' dsd;
+17         input Name :$14. Gender $ Age;
+18         cards;
+22         ;
+23         run;
+NOTE: DATA WORK.CLASS
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.CLASS has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24
+25         /*Bringing Data into SAS Using Column Input*/
+26         data myclass;
+27         input name $1-7 gender $8 Age 9-10 Weight 11-17;
+28         cards;
+32         ;
+33         run;
+NOTE: DATA WORK.MYCLASS
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.MYCLASS has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34
+35         /*Bringing Data into SAS Using column pointer @ symbol here @ used for position*/
+36         data class;
+37         input names $1-9 Age 10-11 Gender $ @21 weight ;
+38         cards;
+42         ;
+43         run;
+NOTE: DATA WORK.CLASS
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.CLASS has 3 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44
+45
+46         /*Bringing Data into SAS Using the line pointer # symbol*/
+47         data myclass;
+48         input fname :$14. lname $20.
+49         #2 gender $
+50         #3 age weight;
+51         cards;
+58         ;
+59         run;
+NOTE: DATA WORK.MYCLASS
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set WORK.MYCLASS has 2 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+60
+61         /*Bringing Data into SAS Using line pointer slash symbol*/
+62
+63         data myclass;
+64         input fname :$14. lname $20.
+65         / gender $ age weight;
+66         cards;
+71         ;
+72         run;
+NOTE: DATA WORK.MYCLASS
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.MYCLASS has 2 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+73
+74         /*
+75         # and / both denotes next line (or) points it to go to next line
+76         */
+77
+78         /*Bringing Data into SAS Using the trailing @ symbol here @ use for waiting to enter next varaibles*/
+79         data _2class;
+80         input state $16. @;
+81         input fname :$16. lname :$14. age weight gender $;
+82         if state='chennai' then delete;
+83         cards;
+92         ;
+93         run;
+NOTE: DATA WORK._2CLASS
+
+NOTE: Processing inline DATALINES (8 lines)
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+
+NOTE: The data set WORK._2CLASS has 2 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+94
+95
+96         /*Bringing Data into SAS Using the trailing double @ symbol here @@ used to enter multiple variables in a single line*/
+97
+98         data myclass;
+99         input fname :$10. lname :$11. age weight gender $ @@;
+100        cards;
+103        ;
+104        run;
+NOTE: DATA WORK.MYCLASS
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set WORK.MYCLASS has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+105
+106        /*Bringing Data into SAS Using Proc Import for XLS (MS Excel) Files*/
+107
+108
+109
+110        /*Bringing Data into SAS Using Proc Import for .txt Files*/
+111
+112
+113
+114        /*Creating New Variables*/
+115        data class;
+116        	set sashelp.class;
+117
+118        weightkg=weight * 0.454;
+119        heightm=height* 2.54/100;
+120        bmi=weightkg/heightm*heightm;
+121
+122        rename sex=Gender;
+123        drop weight height;
+124
+125        run;
+NOTE: DATA WORK.CLASS
+
+
+NOTE: There were 19 observations read from the data set SASHELP.CLASS.
+NOTE: The data set WORK.CLASS has 19 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

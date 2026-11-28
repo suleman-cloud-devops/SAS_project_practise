@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-11-28T04:31:49.172576Z",
+  "_captured_run_id": "r_87ff2ed432eb4364ab0aab421409d997",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PATIENTS has 4 observations and 4 variables.",
+    "NOTE: The data set WORK.CLASS has 3 observations and 3 variables.",
+    "NOTE: The data set WORK.MYCLASS has 3 observations and 4 variables.",
+    "NOTE: The data set WORK.CLASS has 3 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
